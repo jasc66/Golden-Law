@@ -68,6 +68,7 @@ export function Header() {
   }, [open]);
 
   return (
+    <>
     <header className="glass fixed inset-x-0 top-0 z-50 border-b border-line">
       <div className="mx-auto flex h-14 max-w-[1920px] items-center gap-4 px-4 sm:px-5">
         <Link href="/" className="flex min-h-11 items-center gap-2.5">
@@ -120,12 +121,15 @@ export function Header() {
           </button>
         </div>
       </div>
+    </header>
 
+      {/* El panel va fuera del <header>: el backdrop-filter del vidrio convierte al header en el bloque
+          contenedor de sus hijos "fixed", y el panel quedaba del alto del header, cortado. */}
       <div
         id="menu-movil"
         ref={panelRef}
         hidden={!open}
-        className="fixed inset-x-0 top-14 bottom-0 overflow-y-auto border-t border-line bg-bg px-4 pt-6 pb-28 xl:hidden"
+        className="fixed inset-x-0 top-14 bottom-0 z-50 overflow-y-auto overscroll-contain bg-bg px-4 pt-6 pb-28 xl:hidden"
       >
         <nav aria-label="Menú móvil">
           <ul>
@@ -149,6 +153,6 @@ export function Header() {
           </TrackedLink>
         </div>
       </div>
-    </header>
+    </>
   );
 }
