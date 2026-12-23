@@ -8,6 +8,10 @@ for (const theme of ["dark", "light"] as const) {
     test(`${route} sin infracciones WCAG 2.2 AA (tema ${theme})`, async ({ page }) => {
       await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
       await page.goto(route);
+      // Espera a que terminen las animaciones de entrada: a mitad del fundido el texto aún no tiene su color final.
+      await page.evaluate(() =>
+        Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => null))),
+      );
       const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
       const detail = violations.flatMap((v) => v.nodes.map((n) => `${v.id} · ${n.target.join(" ")} · ${n.failureSummary?.split("\n").slice(1).join(" ").trim()}`));
       expect(detail).toEqual([]);

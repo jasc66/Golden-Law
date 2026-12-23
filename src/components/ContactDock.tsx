@@ -41,7 +41,7 @@ export function ContactDock({ items, icons }: { items: DockItem[]; icons: Record
   return (
     <nav aria-label="Canales de contacto">
       <ul
-        className="flex h-[118px] items-end justify-center gap-3 sm:justify-start"
+        className="flex min-h-[118px] flex-wrap items-end justify-center gap-x-3 gap-y-10 pt-8 sm:h-[118px] sm:flex-nowrap sm:justify-start sm:pt-0"
         onPointerMove={(e) => e.pointerType === "mouse" && update(e.clientX)}
         onPointerLeave={() => update(null)}
         onPointerCancel={() => update(null)}

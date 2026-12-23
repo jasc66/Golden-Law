@@ -21,12 +21,12 @@ export function CtaBlock({ id = "contacto", title = "¿Necesita asesoría legal?
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-4 py-20 sm:px-6 md:py-28 lg:grid-cols-[1.3fr_1fr] lg:px-10">
-        <div>
+        <div className="min-w-0">
           <p className="label-mono mb-4 inline-flex items-center gap-2 text-success">
             <span aria-hidden="true" className="size-2 rounded-full bg-success" />
             {site.contact.responseTime}
           </p>
-          <h2 id={`${id}-title`} className="heading max-w-[16ch] text-[clamp(36px,5.5vw,80px)]">
+          <h2 id={`${id}-title`} className="heading max-w-[16ch] text-[clamp(32px,5.5vw,80px)] hyphens-auto [overflow-wrap:break-word]">
             {title} <em>Hablemos hoy.</em>
           </h2>
           <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-fg-2">
@@ -37,7 +37,7 @@ export function CtaBlock({ id = "contacto", title = "¿Necesita asesoría legal?
             <TrackedLink event="click_call" href={`tel:${site.contact.phone}`} className="btn btn-ghost">{t.cta.call}</TrackedLink>
           </div>
         </div>
-        <div className="flex flex-col justify-end gap-4">
+        <div className="flex min-w-0 flex-col justify-end gap-4">
           <p className="label-mono text-fg-3">Elija cómo contactarnos</p>
           <ContactDock items={items} icons={icons} />
         </div>
