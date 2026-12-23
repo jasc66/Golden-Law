@@ -72,6 +72,9 @@ test("formulario por pasos: «Corregir» vuelve al paso y conserva los datos", a
   await form.getByRole("button", { name: "Continuar" }).click();
   expect(await form.getByRole("alert").allTextContents()).toEqual([]);
   await expect(form.getByRole("heading", { name: /Paso 4 de 4/ })).toBeVisible();
+  const resumen = await form.locator("dl").innerText();
+  const botones = await form.locator("dl button").evaluateAll((els) => els.map((e) => e.textContent));
+  expect({ resumen, botones }).toMatchObject({ resumen: expect.stringContaining("Heredia") });
   await form.getByRole("button", { name: /Corregir: Detalles/ }).click();
   await expect(form.getByLabel(/provincia o ciudad/)).toHaveValue("Heredia");
 });
