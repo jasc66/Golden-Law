@@ -23,6 +23,7 @@ export const en: Dictionary = {
     submit: "Send inquiry",
     sending: "Sending…",
     success: "We received your inquiry and will reply within 24 business hours.",
+    demoSuccess: "This is a demo: the form works, but your message was not stored or sent to anyone.",
     error: "We couldn't send the form. Please try again or message us on WhatsApp.",
     confidential: "Your information is confidential and protected by attorney-client privilege.",
     errors: {

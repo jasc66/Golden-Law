@@ -1,6 +1,6 @@
 # Informe de calidad · 2026-10-13
 
-Build de producción (`next build` + `next start`), perfil `golden-law`.
+Build de producción (`next build` + `next start`), medido el 2026-10-13 con el contenido del sitio original. La demo usa la misma estructura y los mismos componentes; conviene repetir la medición con el perfil `demo` antes de publicar la plantilla.
 
 ## Lighthouse 12 (página de inicio)
 
@@ -25,21 +25,6 @@ Sin desbordamiento horizontal a 360, 768, 1280 y 1920 px. También se revisó el
 - Lectura con lector de pantalla (VoiceOver/NVDA): axe no reemplaza esta prueba.
 - Navegación completa con teclado en un navegador real (menú móvil, filtros, formulario).
 
-## Contenido pendiente (Golden Law)
+## Contenido pendiente al adaptar la plantilla
 
-Todo lo siguiente aparece en el sitio con la marca «◇ contenido pendiente» mientras `NEXT_PUBLIC_SHOW_PLACEHOLDERS` no sea `false`.
-
-- [ ] Nombre legal correcto: el sitio anterior decía «Bufete Legal Profesional» en el pie y «Golden Law» en la marca.
-- [ ] Verificar las cifras 10+ años, 200+ casos y 98 % de satisfacción (vienen del sitio anterior).
-- [ ] Foto profesional de la Licda. Kristel Godínez Jiménez (hoy se muestra un monograma).
-- [ ] Número de carné del Colegio de Abogados y Abogadas de Costa Rica y habilitación notarial.
-- [ ] Biografía, formación académica, idiomas y casos relevantes (sin datos confidenciales).
-- [ ] Casos reales para /resultados (hoy son 4 ejemplos marcados).
-- [ ] Testimonios reales con permiso escrito. La sección se oculta sola mientras no haya ninguno.
-- [ ] Monto de la tarifa del plan corporativo.
-- [ ] Historia ampliada del bufete.
-- [ ] Revisión de los textos legales (privacidad, términos, aviso legal y cookies) por la abogada.
-- [ ] Fotos propias para las áreas: hoy son de Unsplash con licencia libre, pero son de stock.
-- [ ] Dominio definitivo (`NEXT_PUBLIC_SITE_URL`) y destino del formulario (`CONTACT_WEBHOOK_URL`).
-- [ ] Coordenadas exactas de la oficina (`geo`) para el JSON-LD y el mapa.
-- [ ] Enlace de agenda en línea (`bookingUrl`), si se usa Calendly o similar.
+La lista para llevar la demo a un bufete real está en [PERSONALIZAR.md](PERSONALIZAR.md#9-antes-de-publicar).

@@ -4,6 +4,7 @@ import { contactSchema } from "@/lib/contact-schema";
  * Recibe el formulario de contacto.
  * Si existe CONTACT_WEBHOOK_URL (Zapier, Make, n8n, Resend, Formspree…), reenvía el JSON allí.
  * Sin webhook, en desarrollo solo lo registra en consola.
+ * Con CONTACT_DEMO_MODE=true (demo pública de la plantilla) responde éxito sin guardar ni reenviar nada.
  */
 export async function POST(request: Request) {
   let body: unknown;
@@ -28,6 +29,8 @@ export async function POST(request: Request) {
       body: JSON.stringify({ ...data, receivedAt: new Date().toISOString() }),
     });
     if (!res.ok) return Response.json({ ok: false, error: "delivery" }, { status: 502 });
+  } else if (process.env.CONTACT_DEMO_MODE === "true") {
+    return Response.json({ ok: true, demo: true }); // demo: no se guarda ni se reenvía nada
   } else if (process.env.NODE_ENV !== "production") {
     console.info("[contacto] nueva consulta", { ...data, message: `${data.message.slice(0, 60)}…` });
   } else {

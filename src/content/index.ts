@@ -1,14 +1,16 @@
 import { demo } from "./profiles/demo";
-import { goldenLaw } from "./profiles/golden-law";
 import type { SiteProfile } from "./types";
 
-/** Perfiles disponibles. Se elige con NEXT_PUBLIC_SITE_PROFILE (por defecto: golden-law). */
-const profiles = { "golden-law": goldenLaw, demo } satisfies Record<string, SiteProfile>;
+/**
+ * Perfiles disponibles. Se elige con NEXT_PUBLIC_SITE_PROFILE (por defecto: demo).
+ * Para un bufete nuevo: duplica profiles/demo.ts, cámbialo y agrégalo aquí.
+ */
+const profiles = { demo } satisfies Record<string, SiteProfile>;
 
 type ProfileKey = keyof typeof profiles;
-const key = (process.env.NEXT_PUBLIC_SITE_PROFILE ?? "golden-law") as ProfileKey;
+const key = (process.env.NEXT_PUBLIC_SITE_PROFILE ?? "demo") as ProfileKey;
 
-export const site: SiteProfile = profiles[key] ?? goldenLaw;
+export const site: SiteProfile = profiles[key] ?? demo;
 
 /** Muestra las marcas de "contenido pendiente" mientras no se desactiven explícitamente. */
 export const showPlaceholders = process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS !== "false";

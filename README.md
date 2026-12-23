@@ -1,61 +1,73 @@
-# Golden Law · Plantilla web para bufetes
+# Plantilla web para bufetes y notarías · Next.js + WCAG 2.2 AA
 
-Sitio de bufete de abogados en Next.js 16 (App Router), React 19, TypeScript y Tailwind CSS v4.
-Hero oscuro con órbita de tarjetas, modo claro/oscuro, 29 páginas estáticas, SEO con JSON-LD y accesibilidad WCAG 2.2 AA.
+Sitio completo para un bufete de abogados o una notaría, hecho con Next.js 16 (App Router), React 19, TypeScript y Tailwind CSS v4.
+Incluye hero con órbita de tarjetas, modo claro y oscuro, 29 páginas estáticas, SEO con JSON-LD y accesibilidad WCAG 2.2 AA verificada con axe y Lighthouse.
 
-## Arranque
+La marca de la demo, **Arce Molina**, y todas sus personas, casos y datos son ficticios.
+
+## Qué incluye
+
+- **Páginas:** inicio, áreas de práctica (índice y detalle), equipo (índice y perfil), resultados con filtros, publicaciones (índice y artículo), sobre nosotros, contacto, textos legales (privacidad, términos, aviso legal, cookies) y 404.
+- **Contenido en un solo archivo:** marca, contacto, oficinas, áreas, equipo, casos, testimonios, FAQ y artículos viven en `src/content/profiles/demo.ts`. Ningún componente tiene textos del bufete.
+- **Contacto:** formulario validado en cliente y servidor (zod), con protección anti-bots y envío a cualquier webhook (Zapier, Make, n8n, Formspree…). WhatsApp, llamada, mapa y barra de llamada en móvil.
+- **Accesibilidad:** enlace para saltar al contenido, foco visible, contraste AA en ambos temas, movimiento reducido respetado en todas las animaciones.
+- **SEO:** metadatos, Open Graph, sitemap, robots y datos estructurados (organización, servicios, personas, artículos, preguntas frecuentes y migas de pan).
+- **Privacidad:** banner de cookies y analítica que solo se carga con consentimiento.
+- **Idioma:** textos de interfaz en español e inglés (`NEXT_PUBLIC_LOCALE`).
+
+## Arranque rápido
+
+Requiere Node.js 20 o superior.
 
 ```bash
 npm install
-cp .env.example .env.local   # ajustar valores
+cp .env.example .env.local
 npm run dev                  # http://localhost:3000
-npm run build && npm start   # producción
+npm run build && npm start   # producción local
 ```
 
-## Cambiar de cliente (vender la plantilla)
+Para publicar en Vercel: importa el repositorio, agrega las variables de `.env.example` y despliega.
 
-Todo el contenido vive en `src/content/profiles/`. No hay textos del bufete dentro de los componentes.
+## Personalizar
 
-1. Duplicar `src/content/profiles/demo.ts` (marca ficticia) con el nombre del cliente.
-2. Registrarlo en `src/content/index.ts`.
-3. Elegirlo con `NEXT_PUBLIC_SITE_PROFILE=<clave>`.
-4. Cuando todo el contenido esté confirmado: `NEXT_PUBLIC_SHOW_PLACEHOLDERS=false` para ocultar las marcas «contenido pendiente».
-
-Perfiles incluidos: `golden-law` (por defecto, datos del sitio anterior) y `demo` (Arce Molina, ficticio).
+La guía paso a paso está en [docs/PERSONALIZAR.md](docs/PERSONALIZAR.md): cambiar la marca, los colores, las fuentes, las fotos, el contenido y conectar el formulario.
 
 ## Variables de entorno
 
 | Variable | Uso |
 |---|---|
-| `NEXT_PUBLIC_SITE_PROFILE` | `golden-law` o `demo` |
-| `NEXT_PUBLIC_SITE_URL` | URL pública para canonical, sitemap, Open Graph y JSON-LD |
-| `NEXT_PUBLIC_SHOW_PLACEHOLDERS` | `false` oculta las marcas de contenido pendiente |
-| `NEXT_PUBLIC_LOCALE` | `es` (por defecto) o `en` (textos de interfaz en `src/i18n/en.ts`) |
-| `CONTACT_WEBHOOK_URL` | **Obligatoria en producción.** Destino del formulario (Zapier, Make, n8n, Formspree…). Sin ella, `/api/contacto` responde 503 y el formulario muestra error para no perder consultas en silencio. |
+| `NEXT_PUBLIC_SITE_PROFILE` | Perfil de contenido. Incluido: `demo` |
+| `NEXT_PUBLIC_SITE_URL` | URL pública para canonical, sitemap, Open Graph y JSON-LD. En Vercel, si queda vacía, se usa el dominio de producción |
+| `NEXT_PUBLIC_SHOW_PLACEHOLDERS` | `false` oculta las marcas «contenido pendiente» |
+| `NEXT_PUBLIC_LOCALE` | `es` (por defecto) o `en` |
+| `CONTACT_WEBHOOK_URL` | **Obligatoria en producción.** Destino del formulario. Sin ella, `/api/contacto` responde 503 y el formulario muestra un error para no perder consultas en silencio |
+| `CONTACT_DEMO_MODE` | Solo para una demo pública: el formulario responde éxito sin guardar ni enviar nada. No activar en un sitio real |
 
 ## Estructura
 
 ```
 src/
-  app/                 rutas: /, /areas/[slug], /equipo/[slug], /resultados, /publicaciones/[slug],
-                       /sobre-nosotros, /contacto, /legal/[slug], /api/contacto, sitemap, robots
-  components/          Hero, OrbitCards, StatBar, PracticeGrid, TeamCard, CaseCard, Faq, ContactForm,
-                       Header, Footer, ThemeToggle, CtaBlock, ContactDock, MobileCallBar, CookieBanner…
-  content/             tipos + perfiles de contenido
-  i18n/                textos de interfaz es/en
-  lib/                 JSON-LD, analítica con consentimiento, esquema zod del formulario
-docs/                  prototipo aprobado del hero e informe de calidad
+  app/          rutas, API del formulario, sitemap y robots
+  components/   componentes de interfaz
+  content/      tipos y perfiles de contenido
+  i18n/         textos de interfaz es/en
+  lib/          JSON-LD, analítica con consentimiento, esquema del formulario
+docs/           guía de personalización e informe de calidad
 ```
 
-## Efectos de movimiento (motion-gestures-integrator)
+## Efectos de movimiento
 
 | Gesto | Dónde | Cómo se desactiva |
 |---|---|---|
-| Shared Element | Tarjeta de área → página del área (título e imagen) y retrato del equipo → perfil, con `<ViewTransition>` de React | `prefers-reduced-motion` anula las animaciones de View Transitions; sin soporte del navegador, navegación normal |
-| Crossfade | Filtros de resultados y equipo (`Crossfade.tsx`); cambio de tema claro/oscuro | Movimiento reducido: corte instantáneo |
-| Magnification | Dock de canales de contacto en el bloque final (`ContactDock.tsx`) | Movimiento reducido o táctil: tamaño fijo |
-| Blur | Rejillas de áreas, equipo y publicaciones (hover/foco); header y barras con vidrio | Movimiento reducido: sin desenfoque |
+| Shared Element | Tarjeta de área → página del área, retrato del equipo → perfil (`<ViewTransition>`) | `prefers-reduced-motion`; sin soporte del navegador, navegación normal |
+| Crossfade | Filtros de resultados y equipo; cambio de tema | Movimiento reducido: corte instantáneo |
+| Magnification | Dock de canales de contacto | Movimiento reducido o pantalla táctil: tamaño fijo |
+| Blur | Rejillas de áreas, equipo y publicaciones; header con vidrio | Movimiento reducido: sin desenfoque |
 
 ## Calidad
 
-Ver [docs/INFORME.md](docs/INFORME.md): Lighthouse, axe y lista de contenido pendiente.
+Resultados de Lighthouse y axe en [docs/INFORME.md](docs/INFORME.md).
+
+## Licencia y soporte
+
+Ver [LICENCIA.md](LICENCIA.md). Los cambios por versión están en [CHANGELOG.md](CHANGELOG.md).

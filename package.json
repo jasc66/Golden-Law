@@ -1,6 +1,6 @@
 {
-  "name": "abogado",
-  "version": "0.1.0",
+  "name": "plantilla-bufete",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",

@@ -21,6 +21,7 @@ export const es = {
     submit: "Enviar consulta",
     sending: "Enviando…",
     success: "Recibimos su consulta. Le responderemos en menos de 24 horas hábiles.",
+    demoSuccess: "Esta es una demostración: el formulario funciona, pero el mensaje no se guardó ni se envió a nadie.",
     error: "No pudimos enviar el formulario. Intente de nuevo o escríbanos por WhatsApp.",
     confidential: "Su información es confidencial y está protegida por el secreto profesional.",
     errors: {

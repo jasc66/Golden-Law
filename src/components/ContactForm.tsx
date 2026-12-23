@@ -19,6 +19,7 @@ export function ContactForm({ defaultArea = "" }: { defaultArea?: string }) {
   const okRef = useRef<HTMLDivElement>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error">("idle");
+  const [isDemo, setIsDemo] = useState(false);
 
   // Al enviar con éxito, el formulario desaparece: el foco pasa al mensaje de confirmación
   useEffect(() => {
@@ -53,6 +54,8 @@ export function ContactForm({ defaultArea = "" }: { defaultArea?: string }) {
     try {
       const res = await fetch("/api/contacto", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(parsed.data) });
       if (!res.ok) throw new Error(String(res.status));
+      const json = (await res.json().catch(() => ({}))) as { demo?: boolean };
+      setIsDemo(json.demo === true);
       setStatus("ok");
       track("submit_contact", { area: parsed.data.area });
       formRef.current?.reset();
@@ -70,7 +73,7 @@ export function ContactForm({ defaultArea = "" }: { defaultArea?: string }) {
     return (
       <div ref={okRef} tabIndex={-1} role="status" className="border border-success/60 p-8 focus:outline-none">
         <p className="heading text-3xl">Gracias.</p>
-        <p className="mt-3 text-fg-2">{t.form.success}</p>
+        <p className="mt-3 text-fg-2">{isDemo ? t.form.demoSuccess : t.form.success}</p>
         <button type="button" className="btn btn-ghost mt-6" onClick={() => setStatus("idle")}>Enviar otra consulta</button>
       </div>
     );
