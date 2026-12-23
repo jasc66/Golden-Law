@@ -1,9 +1,14 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "@/app/api/contacto/route";
+import { resetMemoryRateLimit } from "@/lib/rate-limit";
 
 const valid = { name: "Persona de prueba", contact: "prueba@ejemplo.com", area: "", message: "Mensaje de prueba suficiente", consent: true, company: "" };
 const req = (body: unknown) => new Request("http://localhost/api/contacto", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
+beforeEach(() => {
+  resetMemoryRateLimit();
+  for (const k of ["DATABASE_URL", "RESEND_API_KEY", "MAIL_FROM", "CONTACT_TO_EMAIL"]) vi.stubEnv(k, "");
+});
 afterEach(() => vi.unstubAllEnvs());
 
 describe("/api/contacto", () => {

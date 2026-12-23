@@ -78,15 +78,37 @@ Las tipografías están en `src/lib/fonts.ts`. next/font exige importaciones fij
 - **Retratos:** `photo: "/equipo/ana.jpg"` en cada persona. Con `photo: null` se muestra un monograma elegante.
 - **Logotipo:** guarda el archivo en `public/` y agrégalo al perfil con `brand.logo: { src: "/logo.svg", width: 160, height: 40 }`. Sin logo, la marca se arma con texto (`wordmark` y `monogram`). Reemplaza `src/app/favicon.ico` por el ícono del bufete.
 
-## 6. Formulario de contacto
+## 6. Formularios y entrega de consultas
 
-El formulario envía un JSON a `CONTACT_WEBHOOK_URL` con nombre, medio de contacto, área, mensaje, consentimiento y fecha. Funciona con:
+Hay dos formularios:
 
-- **Zapier o Make:** crea un webhook de entrada y envía cada consulta a correo, Google Sheets o un CRM.
-- **n8n:** usa un nodo Webhook.
-- **Formspree:** usa la URL del formulario como webhook.
+- **Simple** (paquete Base): nombre, contacto, área y mensaje.
+- **Por pasos** (paquete Profesional, `features: { smartForm: true }`): tema y urgencia, preguntas del área, datos de contacto y un resumen para revisar antes de enviar, con la opción de agendar directamente.
 
-Sin esa variable, en producción el formulario muestra un error a propósito, para que ninguna consulta se pierda sin aviso. `CONTACT_DEMO_MODE=true` es solo para una demo pública.
+Las preguntas de cada área van en el perfil, dentro de `areas[].intake`:
+
+```ts
+intake: [
+  { id: "operacion", label: "¿Qué operación es?", type: "choice", required: true, options: ["Compra", "Venta", "Alquiler"] },
+  { id: "provincia", label: "¿En qué provincia está la propiedad?", type: "text", hint: "Solo la provincia, sin dirección exacta." },
+],
+```
+
+Pida solo lo necesario para orientar la consulta: nunca documentos, números de identificación ni detalles del caso.
+
+**Canales de entrega.** Una consulta se da por recibida si al menos uno funciona:
+
+| Canal | Variables | Qué hace |
+|---|---|---|
+| Base de datos | `DATABASE_URL` | Guarda la consulta en Postgres (Neon). El panel de la Fase 3 la mostrará. Aplica el esquema con `npm run db:migrate` |
+| Correo | `RESEND_API_KEY`, `MAIL_FROM`, `CONTACT_TO_EMAIL` | Avisa al bufete con todos los datos y envía a la persona una confirmación sin copia de su mensaje (solo si dejó un correo) |
+| Webhook | `CONTACT_WEBHOOK_URL` | Reenvía el JSON a Zapier, Make, n8n o similar |
+
+**Protección.** Todo se valida otra vez en el servidor. Hay un campo trampa para bots, se descartan los envíos hechos en menos de 3 segundos y cada visitante puede enviar 5 consultas cada 10 minutos (la IP no se guarda: se usa un hash con sal, `RATE_LIMIT_SALT`). Los datos personales nunca van en la URL, en los registros del servidor ni en la analítica.
+
+**Plazo de borrado.** Con base de datos, cada consulta se guarda con la fecha en que debe borrarse según `privacy.retentionMonths`. La tarea diaria `/api/cron/purge` (definida en `vercel.json`) la elimina al vencer. En Vercel, define `CRON_SECRET` para que solo Vercel pueda llamarla.
+
+`CONTACT_DEMO_MODE=true` es solo para una demo pública: responde éxito sin guardar ni enviar nada cuando no hay canales.
 
 ## 7. Textos legales e idioma
 
@@ -101,7 +123,9 @@ Sin esa variable, en producción el formulario muestra un error a propósito, pa
 
 - [ ] Perfil propio con datos reales confirmados y `NEXT_PUBLIC_SHOW_PLACEHOLDERS=false`.
 - [ ] `NEXT_PUBLIC_SITE_URL` con el dominio definitivo.
-- [ ] `CONTACT_WEBHOOK_URL` probado con un envío real, y `CONTACT_DEMO_MODE` apagado.
+- [ ] Al menos un canal de entrega probado con un envío real (base de datos, correo o webhook), y `CONTACT_DEMO_MODE` apagado.
+- [ ] Si usas base de datos: `npm run db:migrate` aplicado y `CRON_SECRET` definido.
+- [ ] `privacy.processors` lista los servicios que de verdad reciben datos (por ejemplo Vercel, Neon y Resend).
 - [ ] Fotos propias en lugar de las de la demo.
 - [ ] Textos legales revisados por el bufete.
 - [ ] `npm run lint`, `npm run typecheck`, `npm test` y `npm run build` sin errores.

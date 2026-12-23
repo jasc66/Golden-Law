@@ -10,5 +10,12 @@ export default defineConfig({
     { name: "escritorio", use: { ...devices["Desktop Chrome"] } },
     { name: "movil-320", use: { ...devices["Desktop Chrome"], viewport: { width: 320, height: 640 } } },
   ],
-  webServer: { command: "npm run start", url: "http://localhost:3000", reuseExistingServer: !process.env.CI, timeout: 120_000 },
+  webServer: {
+    command: "npm run start",
+    url: "http://localhost:3000",
+    reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
+    // Sin canales reales: el formulario responde en modo demo.
+    env: { CONTACT_DEMO_MODE: "true" },
+  },
 });

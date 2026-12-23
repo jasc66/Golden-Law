@@ -17,10 +17,11 @@ const vercelHost = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL || proc
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");
 
 export const demo: SiteProfile = {
-  plan: "base",
+  // La demo muestra el paquete Profesional con el formulario por pasos encendido.
+  plan: "profesional",
   // Cifras, resultados y testimonios quedan apagados por defecto (art. 30 del Código de Deberes).
   // Enciéndelos solo con datos reales y verificables del bufete.
-  features: {},
+  features: { smartForm: true },
   // Colores de marca. Lo que no se indica usa los de la plantilla. Se valida el contraste AA al compilar.
   theme: {
     dark: { accent: "#c9a86a", accentFg: "#121316" },
@@ -40,7 +41,7 @@ export const demo: SiteProfile = {
   },
   privacy: {
     retentionMonths: 12,
-    processors: ["Proveedor de alojamiento del sitio [ejemplo: Vercel]", "Servicio que recibe el formulario [ejemplo: Zapier o Make]"],
+    processors: ["Proveedor de alojamiento del sitio [ejemplo: Vercel]", "Base de datos de las consultas [ejemplo: Neon]", "Servicio de correo [ejemplo: Resend]"],
   },
   brand: {
     name: "Arce Molina",
@@ -133,6 +134,10 @@ export const demo: SiteProfile = {
           a: "Su documento de identidad vigente y los documentos relacionados con el acto (por ejemplo, el número de finca o la cédula jurídica). Le enviamos la lista exacta antes de la cita.",
         },
       ],
+      intake: [
+        { id: "tramite", label: "¿Qué trámite necesita?", type: "choice", required: true, options: ["Escritura o compraventa", "Poder", "Autenticación o certificación", "Testamento", "Otro trámite"] },
+        { id: "fuera-del-pais", label: "¿Alguna de las partes está fuera del país?", type: "choice", options: ["Sí", "No", "No sé"] },
+      ],
       leads: ["ana-arce"],
       placeholder: true,
     },
@@ -174,6 +179,9 @@ export const demo: SiteProfile = {
           a: "Sí. Puede agendar la consulta en línea y enviarnos los documentos de forma segura antes de la reunión.",
         },
       ],
+      intake: [
+        { id: "tema", label: "¿Con qué se relaciona?", type: "choice", required: true, options: ["Revisar o redactar un contrato", "Un cobro o una deuda", "Un trámite ante una institución", "Otro tema"] },
+      ],
       leads: ["ana-arce"],
       placeholder: true,
     },
@@ -214,6 +222,10 @@ export const demo: SiteProfile = {
           q: "¿Qué obligaciones tiene una sociedad después de inscrita?",
           a: "Entre otras, mantener los libros legales, presentar la declaración de beneficiarios finales y cumplir con las obligaciones tributarias. Le entregamos un calendario con las fechas clave.",
         },
+      ],
+      intake: [
+        { id: "etapa", label: "¿En qué etapa está su empresa?", type: "choice", required: true, options: ["Quiero constituir una sociedad", "Ya existe y necesito cambios", "Necesito un contrato comercial", "Otro"] },
+        { id: "socios", label: "¿Cuántos socios hay?", type: "choice", options: ["Solo yo", "2 o 3", "4 o más"] },
       ],
       leads: ["ana-arce"],
       placeholder: true,
@@ -257,6 +269,10 @@ export const demo: SiteProfile = {
           a: "Lo definen las partes en el contrato. Le explicamos las opciones habituales para que lo negocie con información.",
         },
       ],
+      intake: [
+        { id: "operacion", label: "¿Qué operación es?", type: "choice", required: true, options: ["Compra", "Venta", "Alquiler", "Revisión de una propiedad"] },
+        { id: "provincia", label: "¿En qué provincia o ciudad está la propiedad?", type: "text", hint: "Solo la provincia o ciudad, sin dirección exacta." },
+      ],
       leads: ["ana-arce"],
       placeholder: true,
     },
@@ -279,6 +295,10 @@ export const demo: SiteProfile = {
       faqs: [
         { q: "¿Cuánto tiempo tengo para reclamar?", a: "Los plazos dependen de la legislación de cada país. Consúltenos cuanto antes para no perder su derecho." },
       ],
+      intake: [
+        { id: "lado", label: "¿Consulta como persona trabajadora o como empresa?", type: "choice", required: true, options: ["Persona trabajadora", "Empresa"] },
+        { id: "relacion", label: "¿La relación laboral ya terminó?", type: "choice", options: ["Sí", "No", "Está por terminar"] },
+      ],
       leads: ["diego-molina"],
       placeholder: true,
     },
@@ -300,6 +320,10 @@ export const demo: SiteProfile = {
       fees: "Tarifa fija para divorcios de mutuo acuerdo y presupuesto por escrito para procesos contenciosos. [Ejemplo: ajustar a la práctica del bufete.]",
       faqs: [
         { q: "¿Podemos divorciarnos sin ir a juicio?", a: "Sí, cuando ambas partes están de acuerdo en los términos. Le ayudamos a redactar el convenio." },
+      ],
+      intake: [
+        { id: "tema", label: "¿Sobre qué tema es?", type: "choice", required: true, options: ["Divorcio", "Pensión alimentaria", "Guarda, crianza o visitas", "Otro tema de familia"] },
+        { id: "acuerdo", label: "¿Hay acuerdo entre las partes?", type: "choice", options: ["Sí", "No", "En parte"] },
       ],
       leads: ["lucia-vega"],
       placeholder: true,

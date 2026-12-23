@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
+import { SmartForm } from "@/components/SmartForm";
 import { Icon } from "@/components/Icon";
 import { MapEmbed } from "@/components/MapEmbed";
 import { PageHeader } from "@/components/PageHeader";
 import { TrackedLink } from "@/components/TrackedLink";
-import { mapUrl, site, whatsappUrl } from "@/content";
+import { enabled, mapUrl, site, whatsappUrl } from "@/content";
 
 export const metadata: Metadata = {
   title: "Contacto y consulta",
@@ -22,7 +23,7 @@ export default function ContactPage() {
       <div className="mx-auto grid max-w-[1400px] gap-16 px-4 pb-24 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:px-10">
         <section id="agendar" aria-labelledby="form-title" className="scroll-mt-24">
           <h2 id="form-title" className="heading mb-8 text-3xl">Escríbanos</h2>
-          <ContactForm />
+          {enabled("smartForm") ? <SmartForm /> : <ContactForm />}
         </section>
 
         <aside aria-label="Otros canales" className="flex flex-col gap-10">

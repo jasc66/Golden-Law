@@ -20,6 +20,21 @@ export type Stat = {
   placeholder?: boolean;
 };
 
+/**
+ * Pregunta del formulario por pasos para un área. Pida solo lo necesario para orientar la consulta:
+ * nada de documentos, números de identificación ni detalles confidenciales del caso.
+ */
+export type IntakeQuestion = {
+  /** Identificador estable (letras, números y guiones). Se usa como clave en el correo y la base de datos. */
+  id: string;
+  label: string;
+  /** choice: opciones fijas (botones de radio). text: respuesta corta, máximo 200 caracteres. */
+  type: "choice" | "text";
+  options?: string[];
+  required?: boolean;
+  hint?: string;
+};
+
 export type PracticeArea = {
   slug: string;
   name: string;
@@ -35,6 +50,8 @@ export type PracticeArea = {
   faqs: Faq[];
   /** slugs de abogados responsables */
   leads: string[];
+  /** Preguntas del formulario por pasos para esta área (paquete Profesional, función smartForm). */
+  intake?: IntakeQuestion[];
   placeholder?: boolean;
 };
 

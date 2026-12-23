@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { ContactForm } from "@/components/ContactForm";
+import { SmartForm } from "@/components/SmartForm";
 import { CtaBlock } from "@/components/CtaBlock";
 import { Faq } from "@/components/Faq";
 import { PageHeader } from "@/components/PageHeader";
@@ -11,7 +12,7 @@ import { Placeholder } from "@/components/Placeholder";
 import { Process } from "@/components/Process";
 import { Section } from "@/components/Section";
 import { TeamCard } from "@/components/TeamCard";
-import { getArea, getLawyer, site } from "@/content";
+import { enabled, getArea, getLawyer, site } from "@/content";
 import { abs, faqLd, JsonLd } from "@/lib/jsonld";
 
 export function generateStaticParams() {
@@ -94,7 +95,7 @@ export default async function AreaPage({ params }: PageProps<"/areas/[slug]">) {
           )}
 
           <Section id="consulta" title="Cuéntenos" emphasis="su caso." intro="Responderemos en menos de 24 horas hábiles. La información es confidencial.">
-            <div className="max-w-2xl"><ContactForm defaultArea={area.slug} /></div>
+            <div className="max-w-2xl">{enabled("smartForm") ? <SmartForm defaultArea={area.slug} /> : <ContactForm defaultArea={area.slug} />}</div>
           </Section>
         </div>
       </ViewTransition>

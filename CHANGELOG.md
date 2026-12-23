@@ -2,6 +2,12 @@
 
 ## 2.0.0 · en desarrollo
 
+### Fase 2 · Formulario por pasos
+- Formulario por pasos (función `smartForm`): tema y urgencia, preguntas por área, datos de contacto y resumen con «Corregir» por paso; opción de agendar directamente.
+- Validación en servidor de las respuestas contra las preguntas del área, campo trampa, descarte de envíos instantáneos y límite de 5 envíos cada 10 minutos por visitante (hash de IP con sal).
+- Entrega a Postgres (Neon), correo con Resend (aviso al bufete y confirmación a la persona) y/o webhook. Registros sin datos personales.
+- Borrado diario de consultas vencidas (`/api/cron/purge`) según el plazo de la política de privacidad.
+
 ### Fase 0 · Base de plantilla
 - Paquetes (`plan`) y funciones por cliente (`features`). Cifras, resultados y testimonios apagados por defecto.
 - Colores de marca en el perfil, con validación de contraste WCAG 2.2 AA que detiene la compilación.

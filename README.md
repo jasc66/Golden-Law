@@ -9,7 +9,7 @@ La marca de la demo, **Arce Molina**, y todas sus personas, casos y datos son fi
 
 - **Páginas:** inicio, áreas de práctica (índice y detalle), equipo (índice y perfil), resultados con filtros, publicaciones (índice y artículo), sobre nosotros, contacto, textos legales (privacidad, términos, aviso legal, cookies) y 404.
 - **Contenido en un solo archivo:** marca, contacto, oficinas, áreas, equipo, casos, testimonios, FAQ y artículos viven en `src/content/profiles/demo.ts`. Ningún componente tiene textos del bufete.
-- **Contacto:** formulario validado en cliente y servidor (zod), con protección anti-bots y envío a cualquier webhook (Zapier, Make, n8n, Formspree…). WhatsApp, llamada, mapa y barra de llamada en móvil.
+- **Contacto:** formulario simple o por pasos (preguntas por área, urgencia y resumen antes de enviar), validado en cliente y servidor, con protección anti-bots y límite de envíos. Entrega a base de datos, correo o webhook. WhatsApp, llamada, mapa y barra de llamada en móvil.
 - **Accesibilidad:** enlace para saltar al contenido, foco visible, contraste AA en ambos temas, movimiento reducido respetado en todas las animaciones.
 - **SEO:** metadatos, Open Graph, sitemap, robots y datos estructurados (organización, servicios, personas, artículos, preguntas frecuentes y migas de pan).
 - **Privacidad:** banner de cookies y analítica que solo se carga con consentimiento.
@@ -40,8 +40,14 @@ La guía paso a paso está en [docs/PERSONALIZAR.md](docs/PERSONALIZAR.md): camb
 | `NEXT_PUBLIC_SITE_URL` | URL pública para canonical, sitemap, Open Graph y JSON-LD. En Vercel, si queda vacía, se usa el dominio de producción |
 | `NEXT_PUBLIC_SHOW_PLACEHOLDERS` | `false` oculta las marcas «contenido pendiente» |
 | `NEXT_PUBLIC_LOCALE` | `es` (por defecto) o `en` |
-| `CONTACT_WEBHOOK_URL` | **Obligatoria en producción.** Destino del formulario. Sin ella, `/api/contacto` responde 503 y el formulario muestra un error para no perder consultas en silencio |
+| `DATABASE_URL` | Postgres (Neon) para guardar consultas y el límite de envíos. Aplicar el esquema con `npm run db:migrate` |
+| `RESEND_API_KEY`, `MAIL_FROM`, `CONTACT_TO_EMAIL` | Correo con Resend: aviso al bufete y confirmación a la persona |
+| `CONTACT_WEBHOOK_URL` | Webhook opcional (Zapier, Make, n8n, Formspree…) |
+| `RATE_LIMIT_SALT` | Sal del hash de la IP en el límite de envíos |
+| `CRON_SECRET` | Protege la tarea diaria que borra consultas vencidas |
 | `CONTACT_DEMO_MODE` | Solo para una demo pública: el formulario responde éxito sin guardar ni enviar nada. No activar en un sitio real |
+
+En producción hace falta al menos un canal de entrega (base de datos, correo o webhook). Sin ninguno, el formulario muestra un error a propósito para no perder consultas en silencio.
 
 ## Estructura
 
