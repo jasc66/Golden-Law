@@ -63,12 +63,15 @@ test("formulario por pasos: «Corregir» vuelve al paso y conserva los datos", a
   await form.getByRole("radio", { name: "Compra" }).check();
   await form.getByLabel(/provincia o ciudad/).fill("Heredia");
   await form.getByRole("button", { name: "Continuar" }).click();
+  await expect(form.getByRole("heading", { name: /Paso 3 de 4/ })).toBeVisible();
   await form.getByLabel("Nombre completo").fill("Persona de prueba");
   await form.getByLabel("Teléfono o correo").fill("+506 8888-0000");
   await form.getByRole("radio", { name: "Llamada" }).check();
   await form.getByLabel(/Cuéntenos su situación/).fill("Quiero comprar una casa y revisar la finca.");
   await form.getByRole("checkbox").check();
   await form.getByRole("button", { name: "Continuar" }).click();
+  expect(await form.getByRole("alert").allTextContents()).toEqual([]);
+  await expect(form.getByRole("heading", { name: /Paso 4 de 4/ })).toBeVisible();
   await form.getByRole("button", { name: /Corregir: Detalles/ }).click();
   await expect(form.getByLabel(/provincia o ciudad/)).toHaveValue("Heredia");
 });
