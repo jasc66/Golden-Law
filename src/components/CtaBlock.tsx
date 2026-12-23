@@ -19,7 +19,7 @@ export function CtaBlock({ id = "contacto", title = "¿Necesita asesoría legal?
   const icons = Object.fromEntries(items.map((i) => [i.icon, <Icon key={i.icon} name={i.icon} size={20} />])) as Record<IconName, React.ReactNode>;
 
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line">
+    <section id={id} aria-labelledby={`${id}-title`} className="overflow-x-clip border-t border-line">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-4 py-20 sm:px-6 md:py-28 lg:grid-cols-[1.3fr_1fr] lg:px-10">
         <div className="min-w-0">
           <p className="label-mono mb-4 inline-flex items-center gap-2 text-success">
