@@ -10,7 +10,8 @@ export type DockItem = { label: string; href: string; icon: IconName; event?: Co
 
 /**
  * Gesto Magnification: los íconos de contacto crecen cuando el cursor se acerca.
- * Desactivado con prefers-reduced-motion. La etiqueta visible aparece al crecer; el nombre accesible siempre existe.
+ * Desactivado con prefers-reduced-motion. En pantallas pequeñas la etiqueta va siempre visible debajo del ícono;
+ * desde 640 px aparece encima al crecer. El nombre accesible siempre existe.
  */
 export function ContactDock({ items, icons }: { items: DockItem[]; icons: Record<IconName, React.ReactNode> }) {
   const refs = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -41,7 +42,7 @@ export function ContactDock({ items, icons }: { items: DockItem[]; icons: Record
   return (
     <nav aria-label="Canales de contacto">
       <ul
-        className="flex min-h-[118px] flex-wrap items-end justify-center gap-x-3 gap-y-10 pt-8 sm:h-[118px] sm:flex-nowrap sm:justify-start sm:pt-0"
+        className="flex flex-wrap items-start justify-center gap-x-3 gap-y-5 sm:h-[118px] sm:flex-nowrap sm:items-end sm:justify-start"
         onPointerMove={(e) => e.pointerType === "mouse" && update(e.clientX)}
         onPointerLeave={() => update(null)}
         onPointerCancel={() => update(null)}
@@ -51,7 +52,7 @@ export function ContactDock({ items, icons }: { items: DockItem[]; icons: Record
           const showLabel = s > BASE + 22;
           return (
             <li key={it.label} className="group relative flex flex-col items-center">
-              <span aria-hidden="true" className={`label-mono pointer-events-none absolute -top-7 whitespace-nowrap bg-invert px-2 py-1 text-[0.6875rem] text-invert-fg transition-opacity group-focus-within:opacity-100 ${showLabel ? "opacity-100" : "opacity-0"}`}>
+              <span aria-hidden="true" className={`label-mono pointer-events-none order-last mt-2 max-w-[12ch] text-center text-[0.6875rem] text-fg-2 sm:absolute sm:-top-7 sm:order-none sm:mt-0 sm:max-w-none sm:whitespace-nowrap sm:bg-invert sm:px-2 sm:py-1 sm:text-invert-fg sm:transition-opacity sm:group-focus-within:opacity-100 ${showLabel ? "sm:opacity-100" : "sm:opacity-0"}`}>
                 {it.label}
               </span>
               <a
