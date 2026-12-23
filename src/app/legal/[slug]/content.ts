@@ -5,12 +5,16 @@ export const legalPages: Record<string, { title: string; body: { h?: string; p: 
   privacidad: {
     title: "Política de privacidad",
     body: [
-      { p: [`${site.brand.legalName} ("nosotros") trata los datos personales que usted nos envía únicamente para responder su consulta y, si nos contrata, prestar el servicio.`] },
-      { h: "Qué datos recogemos", p: ["Nombre, teléfono o correo, área de interés y el mensaje que escribe en el formulario. No pedimos documentos de identidad ni datos sensibles a través del sitio."] },
-      { h: "Para qué los usamos", p: ["Para contactarle y evaluar su caso. No vendemos ni cedemos sus datos a terceros con fines comerciales."] },
-      { h: "Seguridad", p: ["El sitio usa conexión cifrada (HTTPS). Los datos del formulario se envían por POST y nunca aparecen en la dirección (URL)."] },
-      { h: "Sus derechos", p: [`En Costa Rica, la Ley 8968 de Protección de la Persona frente al Tratamiento de sus Datos Personales le permite acceder, rectificar y suprimir sus datos. Escríbanos a ${site.contact.email}.`] },
-      { h: "Conservación", p: ["Conservamos las consultas que no se convierten en un servicio durante el tiempo necesario para atenderlas. [Plazo exacto por definir.]"] },
+      { p: [`Esta política explica cómo ${site.brand.legalName} trata los datos personales que usted nos envía por este sitio, conforme a la Ley 8968 de Protección de la Persona frente al Tratamiento de sus Datos Personales y su reglamento.`] },
+      { h: "Responsable", p: [`${site.brand.legalName}, ${site.offices[0]?.street ?? ""}, ${site.offices[0]?.city ?? ""}. Contacto: ${site.contact.email}.`] },
+      { h: "Qué datos recogemos", p: ["Nombre, teléfono o correo, área de interés y el mensaje que escribe en el formulario. No pedimos documentos de identidad ni datos sensibles por el sitio. Le pedimos que no envíe documentos ni detalles confidenciales de su caso hasta la consulta."] },
+      { h: "Para qué los usamos", p: ["Únicamente para responder su consulta y, si nos contrata, prestar el servicio. No vendemos ni cedemos sus datos con fines comerciales."] },
+      { h: "Su consentimiento", p: ["Antes de enviar el formulario le pedimos que acepte de forma expresa este tratamiento. Dar los datos es voluntario, pero sin un medio de contacto no podemos responderle. Puede retirar su consentimiento en cualquier momento escribiéndonos."] },
+      { h: "Quién más los recibe", p: [`Para operar el sitio usamos estos proveedores, que pueden tratar los datos fuera de Costa Rica bajo sus propias medidas de seguridad: ${site.privacy.processors.join("; ")}.`] },
+      { h: "Seguridad", p: ["El sitio usa conexión cifrada (HTTPS). Los datos del formulario se envían por POST y nunca aparecen en la dirección (URL) ni en la analítica."] },
+      { h: "Conservación", p: [`Conservamos las consultas que no se convierten en un servicio durante ${site.privacy.retentionMonths} meses y luego las eliminamos. Si nos contrata, los datos pasan a su expediente y se rigen por las obligaciones profesionales aplicables.`] },
+      { h: "Sus derechos", p: [`Usted puede acceder a sus datos, rectificarlos, suprimirlos o revocar su consentimiento escribiendo a ${site.contact.email}. Si considera que no atendimos su solicitud, puede acudir a la Agencia de Protección de Datos de los Habitantes (PRODHAB).`] },
+      { p: ["[Texto base de la plantilla: el bufete debe revisarlo y adaptarlo antes de publicar.]"] },
     ],
   },
   terminos: {

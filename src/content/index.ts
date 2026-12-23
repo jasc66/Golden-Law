@@ -1,5 +1,6 @@
+import { featureEnabled } from "./features";
 import { demo } from "./profiles/demo";
-import type { SiteProfile } from "./types";
+import type { FeatureKey, SiteProfile } from "./types";
 
 /**
  * Perfiles disponibles. Se elige con NEXT_PUBLIC_SITE_PROFILE (por defecto: demo).
@@ -11,6 +12,9 @@ type ProfileKey = keyof typeof profiles;
 const key = (process.env.NEXT_PUBLIC_SITE_PROFILE ?? "demo") as ProfileKey;
 
 export const site: SiteProfile = profiles[key] ?? demo;
+
+/** ¿Está encendida esta función para el bufete actual? */
+export const enabled = (feature: FeatureKey) => featureEnabled(site, feature);
 
 /** Muestra las marcas de "contenido pendiente" mientras no se desactiven explícitamente. */
 export const showPlaceholders = process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS !== "false";

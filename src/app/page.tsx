@@ -11,36 +11,38 @@ import { Section } from "@/components/Section";
 import { StatBar } from "@/components/StatBar";
 import { TeamCard } from "@/components/TeamCard";
 import { Testimonials } from "@/components/Testimonials";
-import { site } from "@/content";
+import { enabled, site } from "@/content";
 import { t } from "@/i18n";
 import { faqLd, JsonLd } from "@/lib/jsonld";
 
 export default function Home() {
+  const { home } = site;
   return (
     <>
       <JsonLd data={faqLd(site.faqs)} />
       <Hero />
-      <StatBar stats={site.stats} />
+      {enabled("stats") && <StatBar stats={site.stats} />}
 
-      <Section id="servicios" eyebrow="Áreas de práctica" title="Lo que hacemos," emphasis="explicado con claridad."
-        intro="Cada área tiene un proceso definido y un costo acordado por escrito antes de empezar."
+      <Section id="servicios" {...home.areas}
         action={<Link href="/areas" className="btn btn-ghost self-start">{t.cta.all}<span className="sr-only"> las áreas de práctica</span> <Arrow /></Link>}>
         <PracticeGrid areas={site.areas} />
       </Section>
 
-      <Section eyebrow="Cómo trabajamos" title="Cuatro pasos," emphasis="sin sorpresas.">
+      <Section {...home.process}>
         <Process steps={site.process} />
       </Section>
 
-      <Section id="resultados" eyebrow="Resultados" title="Casos que" emphasis="nos representan."
-        action={<Link href="/resultados" className="btn btn-ghost self-start">{t.cta.all}<span className="sr-only"> los resultados</span> <Arrow /></Link>}>
-        <ul className="grid grid-lines gap-px md:grid-cols-2 lg:grid-cols-4">
-          {site.cases.slice(0, 4).map((c) => <li key={c.id}><CaseCard c={c} /></li>)}
-        </ul>
-        <p className="mt-6 max-w-[70ch] text-sm text-fg-3">{t.disclaimer.results}</p>
-      </Section>
+      {enabled("results") && site.cases.length > 0 && (
+        <Section id="resultados" {...home.results}
+          action={<Link href="/resultados" className="btn btn-ghost self-start">{t.cta.all}<span className="sr-only"> los resultados</span> <Arrow /></Link>}>
+          <ul className="grid grid-lines gap-px md:grid-cols-2 lg:grid-cols-4">
+            {site.cases.slice(0, 4).map((c) => <li key={c.id}><CaseCard c={c} /></li>)}
+          </ul>
+          <p className="mt-6 max-w-[70ch] text-sm text-fg-3">{t.disclaimer.results}</p>
+        </Section>
+      )}
 
-      <Section id="equipo" eyebrow="Equipo" title="Quién lleva" emphasis="su caso."
+      <Section id="equipo" {...home.team}
         action={<Link href="/equipo" className="btn btn-ghost self-start">{t.cta.all}<span className="sr-only"> el equipo</span> <Arrow /></Link>}>
         <ul className="blur-grid grid grid-lines gap-px sm:grid-cols-2 lg:grid-cols-3">
           {site.team.slice(0, 3).map((l) => <li key={l.slug}><TeamCard lawyer={l} /></li>)}
@@ -48,8 +50,8 @@ export default function Home() {
         <div className="mt-6"><Placeholder when={site.team.some((l) => l.placeholder)}>Fotos, biografía y colegiatura por confirmar</Placeholder></div>
       </Section>
 
-      {site.testimonials.length > 0 && (
-        <Section eyebrow="Testimonios" title="Lo que dicen" emphasis="nuestros clientes.">
+      {enabled("testimonials") && site.testimonials.length > 0 && (
+        <Section {...home.testimonials}>
           <Testimonials items={site.testimonials} />
         </Section>
       )}

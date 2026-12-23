@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { enabled } from "@/content";
 import { t } from "@/i18n";
 import { cn } from "@/lib/cn";
 
@@ -9,7 +10,7 @@ const SECTIONS = [
   { id: "equipo", label: t.sections.team },
   { id: "resultados", label: t.sections.results },
   { id: "contacto", label: t.sections.contact },
-];
+].filter((s) => s.id !== "resultados" || enabled("results"));
 
 /** Regla vertical con indicador de scroll + índice de secciones con el activo resaltado. */
 export function HeroChrome() {

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, whatsappUrl } from "@/content";
+import { enabled, site, whatsappUrl } from "@/content";
 import { t } from "@/i18n";
 import { HeroChrome } from "./HeroChrome";
 import { Arrow } from "./Icon";
@@ -10,7 +10,7 @@ import { TrackedLink } from "./TrackedLink";
 function buildCards(): OrbitCard[] {
   const images: OrbitCard[] = site.areas.map((a) => ({ kind: "image", href: `/areas/${a.slug}`, label: a.name, src: a.image }));
   const notes: OrbitCard[] = site.areas.map((a) => ({ kind: "note", href: `/areas/${a.slug}`, title: a.covers[0], label: a.name, icon: a.icon }));
-  const stats: OrbitCard[] = site.stats.map((s) => ({ kind: "stat", href: "/#cifras", value: `${s.prefix ?? ""}${s.value}${s.suffix ?? ""}`, label: s.label }));
+  const stats: OrbitCard[] = (enabled("stats") ? site.stats : []).map((s) => ({ kind: "stat", href: "/#cifras", value: `${s.prefix ?? ""}${s.value}${s.suffix ?? ""}`, label: s.label }));
   const out: OrbitCard[] = [];
   for (let i = 0; out.length < 14 && i < 8; i++) {
     for (const list of [images, stats, notes]) if (list[i] && out.length < 14) out.push(list[i]);

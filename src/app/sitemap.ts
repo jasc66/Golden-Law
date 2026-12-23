@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content";
+import { enabled, site } from "@/content";
 import { legalPages } from "./legal/[slug]/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => new URL(p, site.url).toString();
-  const fixed = ["/", "/areas", "/equipo", "/resultados", "/publicaciones", "/sobre-nosotros", "/contacto"];
+  const fixed = ["/", "/areas", "/equipo", ...(enabled("results") ? ["/resultados"] : []), "/publicaciones", "/sobre-nosotros", "/contacto"];
   return [
     ...fixed.map((p) => ({ url: u(p), priority: p === "/" ? 1 : 0.8 })),
     ...site.areas.map((a) => ({ url: u(`/areas/${a.slug}`), priority: 0.9 })),

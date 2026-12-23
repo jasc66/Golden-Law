@@ -17,6 +17,31 @@ const vercelHost = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL || proc
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");
 
 export const demo: SiteProfile = {
+  plan: "base",
+  // Cifras, resultados y testimonios quedan apagados por defecto (art. 30 del Código de Deberes).
+  // Enciéndelos solo con datos reales y verificables del bufete.
+  features: {},
+  // Colores de marca. Lo que no se indica usa los de la plantilla. Se valida el contraste AA al compilar.
+  theme: {
+    dark: { accent: "#c9a86a", accentFg: "#121316" },
+    light: { accent: "#7f5d20", accentFg: "#ffffff" },
+  },
+  home: {
+    areas: {
+      eyebrow: "Áreas de práctica",
+      title: "Lo que hacemos,",
+      emphasis: "explicado con claridad.",
+      intro: "Cada área tiene un proceso definido y un costo acordado por escrito antes de empezar.",
+    },
+    process: { eyebrow: "Cómo trabajamos", title: "Cuatro pasos,", emphasis: "sin sorpresas." },
+    results: { eyebrow: "Resultados", title: "Casos que", emphasis: "nos representan." },
+    team: { eyebrow: "Equipo", title: "Quién lleva", emphasis: "su caso." },
+    testimonials: { eyebrow: "Testimonios", title: "Lo que dicen", emphasis: "nuestros clientes." },
+  },
+  privacy: {
+    retentionMonths: 12,
+    processors: ["Proveedor de alojamiento del sitio [ejemplo: Vercel]", "Servicio que recibe el formulario [ejemplo: Zapier o Make]"],
+  },
   brand: {
     name: "Arce Molina",
     wordmark: ["Arce", "Molina"],

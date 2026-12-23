@@ -98,9 +98,71 @@ export type Office = {
   geo?: { lat: number; lng: number };
 };
 
+/** Paquetes que se venden. Cada uno habilita un conjunto de funciones (ver src/content/features.ts). */
+export type Plan = "base" | "profesional" | "extra-ia";
+
+/** Funciones que se encienden por cliente. Todas empiezan apagadas. */
+export type FeatureKey =
+  /** Cifras del bufete en el inicio y en la órbita del hero. */
+  | "stats"
+  /** Sección y página de resultados o casos. */
+  | "results"
+  /** Testimonios de clientes (solo con permiso escrito). */
+  | "testimonials"
+  /** Citas en línea con Google Calendar (paquete Profesional, Fase 1). */
+  | "booking"
+  /** Formulario por pasos (paquete Profesional, Fase 2). */
+  | "smartForm"
+  /** Panel administrativo (paquete Profesional, Fase 3). */
+  | "admin"
+  /** Asistente informativo con IA (paquete Extra IA, Fase 5). */
+  | "aiAssistant";
+
+/** Colores de un tema. Cualquier valor omitido usa el de la plantilla (src/lib/theme.ts). */
+export type ThemeColors = Partial<{
+  bg: string;
+  surface: string;
+  surface2: string;
+  fg: string;
+  fg2: string;
+  fg3: string;
+  accent: string;
+  accentFg: string;
+  invertBg: string;
+  invertFg: string;
+  danger: string;
+  success: string;
+}>;
+
+/** Textos de una sección del inicio. */
+export type SectionCopy = { eyebrow?: string; title: string; emphasis?: string; intro?: string };
+
 export type SiteProfile = {
+  /** Paquete contratado. Define qué funciones se pueden encender. */
+  plan: Plan;
+  /** Funciones encendidas para este cliente. Lo que no aparece queda apagado. */
+  features: Partial<Record<FeatureKey, boolean>>;
+  /** Colores por tema. Se validan contra WCAG 2.2 AA al compilar. */
+  theme: { dark?: ThemeColors; light?: ThemeColors };
+  /** Textos de las secciones del inicio. */
+  home: {
+    areas: SectionCopy;
+    process: SectionCopy;
+    results: SectionCopy;
+    team: SectionCopy;
+    testimonials: SectionCopy;
+  };
+  /** Datos para la política de privacidad (Ley 8968). */
+  privacy: {
+    /** Meses que se conservan las consultas que no se convierten en servicio. */
+    retentionMonths: number;
+    /** Servicios externos que reciben datos del formulario (hosting, correo, automatización). */
+    processors: string[];
+  };
   brand: {
     name: string;
+    /** Logo opcional en /public. Sin logo se usa el monograma y el nombre en texto. */
+    logo?: { src: string; width: number; height: number };
     /** Línea grande del hero, en dos renglones. */
     wordmark: [string, string];
     monogram: string;

@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { site } from "@/content";
+import { enabled, site } from "@/content";
 import { t } from "@/i18n";
 import { cn } from "@/lib/cn";
 import { ThemeToggle } from "./ThemeToggle";
@@ -13,11 +14,11 @@ export const navItems = [
   { href: "/", label: t.nav.home },
   { href: "/areas", label: t.nav.areas },
   { href: "/equipo", label: t.nav.team },
-  { href: "/resultados", label: t.nav.results },
+  ...(enabled("results") ? [{ href: "/resultados", label: t.nav.results }] : []),
   { href: "/publicaciones", label: t.nav.posts },
   { href: "/sobre-nosotros", label: t.nav.about },
   { href: "/contacto", label: t.nav.contact },
-] as const;
+];
 
 const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
@@ -71,11 +72,20 @@ export function Header() {
     <header className="glass fixed inset-x-0 top-0 z-50 border-b border-line">
       <div className="mx-auto flex h-14 max-w-[1920px] items-center gap-4 px-4 sm:px-5">
         <Link href="/" className="flex min-h-11 items-center gap-2.5">
-          <span aria-hidden="true" className="grid size-[22px] place-items-center border border-accent font-serif text-[15px] italic text-accent">
-            {site.brand.monogram}
-          </span>
-          <span className="font-display text-[15px] font-[650] uppercase tracking-[-0.01em] [font-stretch:112%]">{site.brand.name}</span>
-          <span className="sr-only">, inicio</span>
+          {site.brand.logo ? (
+            <>
+              <Image src={site.brand.logo.src} width={site.brand.logo.width} height={site.brand.logo.height} alt="" className="h-7 w-auto" priority />
+              <span className="sr-only">{site.brand.name}, inicio</span>
+            </>
+          ) : (
+            <>
+              <span aria-hidden="true" className="grid size-[22px] place-items-center border border-accent font-serif text-[15px] italic text-accent">
+                {site.brand.monogram}
+              </span>
+              <span className="font-display text-[15px] font-[650] uppercase tracking-[-0.01em] [font-stretch:112%]">{site.brand.name}</span>
+              <span className="sr-only">, inicio</span>
+            </>
+          )}
         </Link>
 
         <nav aria-label="Principal" className="hidden xl:block">

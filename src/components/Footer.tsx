@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { mapUrl, site, whatsappUrl } from "@/content";
+import { enabled, mapUrl, site, whatsappUrl } from "@/content";
 import { t } from "@/i18n";
 import { TrackedLink } from "./TrackedLink";
 
@@ -9,11 +10,15 @@ export function Footer() {
     <footer className="border-t border-line pb-20 md:pb-0">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-10">
         <div>
-          <p className="display-wide text-4xl leading-[0.9]">
-            {site.brand.wordmark[0]}
-            <br />
-            {site.brand.wordmark[1]}
-          </p>
+          {site.brand.logo ? (
+            <Image src={site.brand.logo.src} width={site.brand.logo.width} height={site.brand.logo.height} alt={site.brand.name} className="h-12 w-auto" />
+          ) : (
+            <p className="display-wide text-4xl leading-[0.9]">
+              {site.brand.wordmark[0]}
+              <br />
+              {site.brand.wordmark[1]}
+            </p>
+          )}
           <p className="mt-4 max-w-[34ch] text-sm text-fg-2">{site.brand.description}</p>
         </div>
 
@@ -23,7 +28,7 @@ export function Footer() {
             {[
               ["/areas", t.nav.areas],
               ["/equipo", t.nav.team],
-              ["/resultados", t.nav.results],
+              ...(enabled("results") ? [["/resultados", t.nav.results]] : []),
               ["/publicaciones", t.nav.posts],
               ["/sobre-nosotros", t.nav.about],
               ["/contacto", t.nav.contact],

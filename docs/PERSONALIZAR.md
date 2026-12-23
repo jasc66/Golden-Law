@@ -18,7 +18,12 @@ TypeScript avisa si falta un campo. Los tipos y su explicación están en `src/c
 
 | Campo | Qué es |
 |---|---|
-| `brand` | Nombre, las dos palabras grandes del hero (`wordmark`), la letra del monograma, razón social, eslogan y descripción para buscadores |
+| `plan` | Paquete contratado: `base`, `profesional` o `extra-ia` |
+| `features` | Funciones encendidas. Todo lo que no aparece queda apagado (ver «Paquetes y funciones») |
+| `theme` | Colores de marca por tema (`dark` y `light`). Se valida el contraste al compilar |
+| `home` | Textos de las secciones del inicio (antetítulo, título, frase destacada e introducción) |
+| `privacy` | Meses de conservación de consultas y proveedores que reciben datos, para la política de privacidad |
+| `brand` | Nombre, logo opcional, las dos palabras grandes del hero (`wordmark`), la letra del monograma, razón social, eslogan y descripción para buscadores |
 | `hero` | Texto superior, título, frase destacada, subtítulo y las tres garantías cortas |
 | `contact` | Teléfono (formato internacional sin espacios y versión para mostrar), WhatsApp (solo dígitos), correo, horario, tiempo de respuesta, videollamada y enlace de agenda (`bookingUrl`, por ejemplo Calendly) |
 | `offices` | Dirección de cada oficina. `mapQuery` es lo que se busca en Google Maps; `geo` agrega coordenadas al JSON-LD |
@@ -36,21 +41,42 @@ Los artículos de ejemplo hablan de legislación de Costa Rica. Reemplázalos po
 
 Cualquier elemento con `placeholder: true` y el texto entre [corchetes] se muestran con la marca «◇ contenido pendiente». Cuando todo esté confirmado, pon `NEXT_PUBLIC_SHOW_PLACEHOLDERS=false` y quita los `placeholder: true` que queden.
 
-## 3. Colores
+## 3. Paquetes y funciones
 
-Los colores viven en `src/app/globals.css`, en dos bloques de variables: `[data-theme="dark"]` y `[data-theme="light"]`. Para cambiar la marca basta con `--accent` y `--accent-fg` en cada tema.
+| Función | Qué muestra | Paquete |
+|---|---|---|
+| `stats` | Cifras en el inicio y en la órbita del hero | Base |
+| `results` | Sección y página de resultados | Base |
+| `testimonials` | Testimonios | Base |
+| `booking` | Citas en línea (próximamente) | Profesional |
+| `smartForm` | Formulario por pasos (próximamente) | Profesional |
+| `admin` | Panel administrativo (próximamente) | Profesional |
+| `aiAssistant` | Asistente informativo con IA (próximamente) | Extra IA |
 
-Mantén el contraste mínimo AA: 4,5:1 para texto normal y 3:1 para texto grande y bordes de controles. Los comentarios junto a cada color indican el contraste actual. Comprueba los nuevos valores con una herramienta como el verificador de contraste de WebAIM.
+Una función se muestra solo si el paquete la incluye **y** el perfil la enciende, por ejemplo `features: { results: true }`. Cifras, resultados y testimonios empiezan apagados: el art. 30 del Código de Deberes Jurídicos, Morales y Éticos del Profesional en Derecho pide evitar el autoelogio y la información que induzca a error. Enciéndelos solo con datos reales y verificables. Con `results` apagado, `/resultados` responde 404 y desaparece del menú y del sitemap.
 
-## 4. Fuentes
+## 4. Colores y tipografía
 
-Se cargan con `next/font/google` en `src/app/layout.tsx` (Archivo, Instrument Serif, Inter y Geist Mono). Cambia la importación y conserva el mismo nombre de variable CSS (`--font-archivo`, etc.) para no tocar los estilos.
+Los colores de marca van en el perfil:
+
+```ts
+theme: {
+  dark: { accent: "#c9a86a", accentFg: "#121316" },
+  light: { accent: "#7f5d20", accentFg: "#ffffff" },
+},
+```
+
+Puedes cambiar cualquier color del tema (`bg`, `surface`, `surface2`, `fg`, `fg2`, `fg3`, `accent`, `accentFg`, `invertBg`, `invertFg`, `danger`, `success`) en formato hexadecimal. Lo que no indiques usa los valores de la plantilla (`src/lib/theme.ts`).
+
+**Validación de contraste:** al compilar, la plantilla revisa que cada texto tenga al menos 4,5:1 contra su fondo en ambos temas. Si un color no cumple, `npm run build` se detiene y dice qué par falla y con qué razón.
+
+Las tipografías están en `src/lib/fonts.ts`. next/font exige importaciones fijas, así que se cambian ahí y no en el perfil. Conserva los nombres de las variables CSS para no tocar los estilos.
 
 ## 5. Fotos y logotipo
 
 - **Fotos de áreas:** las de la demo vienen de Unsplash y solo sirven para mostrar la plantilla. Para un sitio real, guarda fotos propias en `public/` (por ejemplo `public/areas/notarial.jpg`) y usa `image: "/areas/notarial.jpg"`. Cuando ya no uses fotos externas, puedes quitar `images.unsplash.com` de `remotePatterns` en `next.config.ts`.
 - **Retratos:** `photo: "/equipo/ana.jpg"` en cada persona. Con `photo: null` se muestra un monograma elegante.
-- **Logotipo:** la marca se arma con texto (`wordmark` y `monogram`). Reemplaza `src/app/favicon.ico` por el ícono del bufete.
+- **Logotipo:** guarda el archivo en `public/` y agrégalo al perfil con `brand.logo: { src: "/logo.svg", width: 160, height: 40 }`. Sin logo, la marca se arma con texto (`wordmark` y `monogram`). Reemplaza `src/app/favicon.ico` por el ícono del bufete.
 
 ## 6. Formulario de contacto
 
@@ -78,4 +104,11 @@ Sin esa variable, en producción el formulario muestra un error a propósito, pa
 - [ ] `CONTACT_WEBHOOK_URL` probado con un envío real, y `CONTACT_DEMO_MODE` apagado.
 - [ ] Fotos propias en lugar de las de la demo.
 - [ ] Textos legales revisados por el bufete.
+- [ ] `npm run lint`, `npm run typecheck`, `npm test` y `npm run build` sin errores.
 - [ ] Prueba con teclado y con un lector de pantalla después de tus cambios.
+
+## 10. Pruebas
+
+- `npm test`: pruebas unitarias (contraste, paquetes, coherencia del perfil y formulario).
+- `npm run test:e2e`: recorre las páginas con axe (WCAG 2.2 AA) en ambos temas y a 320 px. Requiere `npm run build` y `npx playwright install chromium` la primera vez.
+- GitHub Actions corre todo lo anterior en cada push (`.github/workflows/calidad.yml`).

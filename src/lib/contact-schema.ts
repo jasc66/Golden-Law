@@ -13,7 +13,7 @@ export const contactSchema = z.object({
   message: z.string().trim().min(10, "message").max(4000),
   consent: z.literal(true, { error: "consent" }),
   /** Campo trampa para bots: debe llegar vacío. */
-  company: z.string().max(0).optional().default(""),
+  company: z.string().max(200).optional().default(""),
 });
 
 export type ContactInput = z.infer<typeof contactSchema>;
